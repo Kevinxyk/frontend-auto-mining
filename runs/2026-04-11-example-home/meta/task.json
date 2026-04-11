@@ -1,0 +1,11 @@
+{
+  "run_id": "2026-04-11-example-home",
+  "site_id": "example-home",
+  "target_url": "https://example.com",
+  "collected_at": "2026-04-11T17:11:07+08:00",
+  "analyst": "codex",
+  "status": "initialized",
+  "notes": [
+    "Run scaffold created from runs/_template"
+  ]
+}
