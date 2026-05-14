@@ -1,5 +1,10 @@
 # Template Index
 
-| Template ID | Source Domain | Source Run | Framework | Status | Recommended For |
-| --- | --- | --- | --- | --- | --- |
-| _pending_ | - | - | - | scaffold-only | - |
+This catalog is for sanitized templates that are safe to publish.
+
+Real-site reconstructions should stay local unless their source assets, brand
+references, screenshots, and copied content have been removed or replaced.
+
+| Template ID | Source | Framework | Status | Recommended For |
+| --- | --- | --- | --- | --- |
+| `_example-campus-portal` | synthetic example | React + Vite | planned | public demo of the extraction workflow |

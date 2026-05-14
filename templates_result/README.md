@@ -8,4 +8,4 @@ Each template should include:
 - a handoff README
 - reference to the originating run
 
-Use [templates_result/index.md](/E:/MY_WORK/CS/frontend-auto-mining/templates_result/index.md) as the top-level catalog.
+Use [templates_result/index.md](index.md) as the top-level catalog.

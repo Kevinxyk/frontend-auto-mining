@@ -26,3 +26,18 @@ venv/
 # Local captures or temporary exports
 tmp/
 temp/
+
+# Extraction evidence can contain third-party code, screenshots, internal URLs,
+# account data, and security-sensitive implementation details.
+runs/*
+!runs/README.md
+!runs/_template/
+!runs/_template/**
+!runs/2026-04-11-example-home/
+!runs/2026-04-11-example-home/**
+
+# Generated templates may contain brand-specific or third-party-derived assets.
+# Promote only sanitized templates into version control intentionally.
+templates_result/*/
+!templates_result/README.md
+!templates_result/index.md

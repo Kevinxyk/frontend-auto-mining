@@ -33,6 +33,8 @@ Do not generate React, Next, or Vue source code directly from the raw webpage sn
 - interaction state notes
 - layout and route notes
 
+When CSS or Website Extractor `source-tree/` assets are available, use them as first-class style evidence instead of inferring all visual rules from screenshots alone.
+
 ### 4. Verification is mandatory
 
 A run is not complete until validation notes are written. At minimum, verification must cover:
@@ -67,6 +69,56 @@ runs/
 - `generated/`: generated implementation drafts or links to generated projects.
 - `verify/`: screenshot diff notes, responsive test notes, interaction test results.
 
+## Raw Collection Rule
+
+Do not treat collection as a single HTML dump.
+
+The preferred collection layout is:
+
+```text
+raw/
+  source-tree/
+    <host>/
+      ...
+  screenshots/
+  recordings/
+  headers.txt
+```
+
+`source-tree/` should preserve the original URL path structure as much as possible. At minimum, first-order HTML, CSS, JS, and image assets should be mirrored.
+
+If a Website Extractor bundle includes `source-tree/`, `artifacts/inline-styles.json`, or downloaded media/source files, those artifacts should be reviewed before finalizing `abstract/style-tokens.json`.
+
+## Manual Import Fallback
+
+If automated collection is blocked by an internal network boundary, anti-bot protections, SSO, or unstable runtime behavior, switch the run into manual-import mode instead of abandoning the run.
+
+The preferred fallback layout is:
+
+```text
+raw/
+  manual-import/
+    bundles/
+    html/
+    css/
+    js/
+    img/
+    screenshots/
+    recordings/
+    notes/
+    README.md
+    manual-import.json
+```
+
+### Manual fallback rules
+
+- prepare the inbox folder as soon as automatic collection is known to be unreliable
+- ask the user to place manually exported files into `raw/manual-import/`
+- prefer importing a full capture bundle into `raw/manual-import/bundles/` over manually splitting files
+- read manual-import contents before continuing abstraction
+- clearly document in `findings.md` and `run-summary.md` which conclusions came from manual artifacts
+- do not block the whole run just because automated scraping failed
+
 ## Naming Convention
 
 Run directories should use:
@@ -78,8 +130,8 @@ YYYY-MM-DD-<site-id>
 Example:
 
 ```text
-2026-04-11-apple-home
-2026-04-11-notion-pricing
+2026-04-11-campus-home
+2026-04-11-product-pricing
 ```
 
 `site-id` should be short, lowercase, and hyphenated.
@@ -121,6 +173,8 @@ At minimum, document:
 - where it failed
 - whether the issue is network, anti-bot, runtime, or page quality related
 - whether retry is recommended
+
+If the site is still reachable by a human operator, prefer manual-import fallback over closing the run as failed.
 
 ## Template Promotion Rules
 

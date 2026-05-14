@@ -16,6 +16,13 @@ This repository is a Codex-driven workflow for extracting, abstracting, rebuildi
 - `scripts/`: helper scripts for bootstrapping workflow tasks.
 - `templates_result/`: final reusable template outputs and their index.
 
+## Open Source Safety
+
+Raw capture data is local evidence and should not be published by default. Real
+run directories can contain third-party code, screenshots, internal URLs, user
+data, and security-sensitive details. Before publishing this repository, follow
+[OPEN_SOURCE_CHECKLIST.md](OPEN_SOURCE_CHECKLIST.md).
+
 ## Workflow
 
 1. Collect the target page.
@@ -33,4 +40,8 @@ The repository currently contains the v0.1 workflow scaffold:
 - run bootstrap script
 - final template index structure
 
-Detailed process rules live in [docs/workflow-v0.1.md](/E:/MY_WORK/CS/frontend-auto-mining/docs/workflow-v0.1.md).
+Detailed process rules live in [docs/workflow-v0.1.md](docs/workflow-v0.1.md).
+
+## License
+
+MIT. See [LICENSE](LICENSE).
